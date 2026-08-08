@@ -1,0 +1,22 @@
+# Build output
+target/
+project/target/
+*.class
+*.jar
+
+# Database files
+data/
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.metals/
+.bloop/
+
+# OS
+.DS_Store
+Thumbs.db
