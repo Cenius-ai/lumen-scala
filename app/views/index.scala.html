@@ -1,0 +1,53 @@
+@import models.PageListItem
+@(pages: List[PageListItem])(implicit request: RequestHeader)
+
+@main("Home") {
+  <div class="home-hero">
+    <h1 class="hero-heading">Lumen</h1>
+    <p class="hero-subtitle">An engineering knowledge base. Interlinked. Searchable. Always up to date.</p>
+  </div>
+
+  <div class="home-layout">
+    <div class="home-sidebar">
+      <div class="sidebar-card">
+        <h2 class="sidebar-heading">About Lumen</h2>
+        <p>Every page supports <code>[[wiki-style links]]</code> that automatically create backlinks. Follow the connections to discover the full picture.</p>
+        <a href="@routes.PageController.newPage()" class="btn btn-primary">+ Create a new page</a>
+      </div>
+    </div>
+
+    <div class="home-content">
+      @if(pages.isEmpty) {
+        <div class="empty-state">
+          <p class="empty-icon">📄</p>
+          <h2>No pages yet</h2>
+          <p>Create the first page to get started.</p>
+          <a href="@routes.PageController.newPage()" class="btn btn-primary">Create your first page</a>
+        </div>
+      } else {
+        <div class="page-grid">
+          @pages.map { p =>
+            <article class="page-card">
+              <h2 class="card-title">
+                <a href="@routes.PageController.show(p.slug)">@p.title</a>
+              </h2>
+              <div class="card-meta">
+                <span class="meta-item">
+                  <span class="meta-label">Updated</span>
+                  <time datetime="@p.updatedAt">@p.updatedAt.toString.take(10)</time>
+                </span>
+                @if(p.backlinkCount > 0) {
+                  <span class="meta-item">
+                    <span class="meta-label">Backlinks</span>
+                    <span class="backlink-badge">@p.backlinkCount</span>
+                  </span>
+                }
+              </div>
+              <a href="@routes.PageController.show(p.slug)" class="card-link">Read page →</a>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

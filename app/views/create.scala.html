@@ -1,0 +1,62 @@
+@import helper._
+@(form: play.api.data.Form[PageFormData], hint: Option[String] = None, prefillSlug: Option[String] = None)(implicit request: RequestHeader)
+
+@main("New Page") {
+  <div class="form-container">
+    <h1 class="form-heading">Create a new page</h1>
+
+    @hint.map { h =>
+      <div class="hint-banner" role="status">
+        <span class="hint-icon">💡</span>
+        <span>@h</span>
+      </div>
+    }
+
+    @form.globalError.map { err =>
+      <div class="form-error-global" role="alert">@err.message</div>
+    }
+
+    @helper.form(action = routes.PageController.create(), Symbol("class") -> "page-form") {
+      <div class="form-field @if(form("title").hasErrors){form-field-error}">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-input"
+          value="@form("title").value.getOrElse("")"
+          placeholder="e.g. Getting Started with Kubernetes"
+          required
+          autofocus
+        >
+        @form("title").error.map { err =>
+          <span class="form-error" role="alert">@err.message</span>
+        }
+        <span class="form-hint">The title becomes the page URL. Choose something descriptive and unique.</span>
+      </div>
+
+      <div class="form-field @if(form("content").hasErrors){form-field-error}">
+        <label for="content" class="form-label">Content <span class="form-label-note">(Markdown)</span></label>
+        <textarea
+          id="content"
+          name="content"
+          class="form-textarea"
+          rows="20"
+          placeholder="# Write your page content here&#10;&#10;Use [[wiki-links]] to connect to other pages.&#10;&#10;Markdown is fully supported: **bold**, *italic*, `code`, tables, and more."
+          required
+        >@form("content").value.getOrElse("")</textarea>
+        @form("content").error.map { err =>
+          <span class="form-error" role="alert">@err.message</span>
+        }
+        <span class="form-hint">
+          Supports Markdown and <code>[[wiki links]]</code> to other pages. Links to pages that don't exist yet will be tracked and populate automatically when the page is created.
+        </span>
+      </div>
+
+      <div class="form-actions">
+        <a href="@routes.HomeController.index()" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Create page</button>
+      </div>
+    }
+  </div>
+}

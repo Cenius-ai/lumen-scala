@@ -1,0 +1,14 @@
+@(slug: String)(implicit request: RequestHeader)
+
+@main("Page not found") {
+  <div class="form-container form-container-sm not-found-page">
+    <h1 class="not-found-heading">Page not found</h1>
+    <p class="not-found-detail">
+      No page exists with the slug <code>@slug</code>.
+    </p>
+    <div class="not-found-actions">
+      <a href="@routes.PageController.newPage()" class="btn btn-primary">Create this page</a>
+      <a href="@routes.HomeController.index()" class="btn btn-secondary">Back to home</a>
+    </div>
+  </div>
+}

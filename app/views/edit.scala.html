@@ -1,0 +1,56 @@
+@import helper._
+@import models.Page
+@(form: play.api.data.Form[PageFormData], page: Page)(implicit request: RequestHeader)
+
+@main("Edit: " + page.title) {
+  <div class="form-container">
+    <h1 class="form-heading">Edit page</h1>
+    <p class="form-subtitle">Editing <strong>@page.title</strong></p>
+
+    @form.globalError.map { err =>
+      <div class="form-error-global" role="alert">@err.message</div>
+    }
+
+    @helper.form(action = routes.PageController.update(page.slug), Symbol("class") -> "page-form") {
+      <div class="form-field @if(form("title").hasErrors){form-field-error}">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-input"
+          value="@form("title").value.getOrElse(page.title)"
+          placeholder="e.g. Getting Started with Kubernetes"
+          required
+          autofocus
+        >
+        @form("title").error.map { err =>
+          <span class="form-error" role="alert">@err.message</span>
+        }
+        <span class="form-hint">Changing the title will change the page URL.</span>
+      </div>
+
+      <div class="form-field @if(form("content").hasErrors){form-field-error}">
+        <label for="content" class="form-label">Content <span class="form-label-note">(Markdown)</span></label>
+        <textarea
+          id="content"
+          name="content"
+          class="form-textarea"
+          rows="20"
+          required
+        >@form("content").value.getOrElse(page.content)</textarea>
+        @form("content").error.map { err =>
+          <span class="form-error" role="alert">@err.message</span>
+        }
+        <span class="form-hint">
+          Supports Markdown and <code>[[wiki links]]</code> to other pages.
+        </span>
+      </div>
+
+      <div class="form-actions">
+        <a href="@routes.PageController.show(page.slug)" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    }
+  </div>
+}

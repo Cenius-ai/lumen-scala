@@ -1,0 +1,25 @@
+@import helper._
+@import models.Page
+@(page: Page)(implicit request: RequestHeader)
+
+@main("Delete: " + page.title) {
+  <div class="form-container form-container-sm">
+    <h1 class="form-heading">Delete page</h1>
+
+    <div class="delete-warning">
+      <p class="delete-warning-icon">⚠️</p>
+      <p>You are about to delete <strong>@page.title</strong>.</p>
+      <p class="delete-warning-detail">
+        This will permanently remove the page content and all of its outgoing links.
+        Pages that link here will keep their wiki links but they will point to a page that no longer exists.
+      </p>
+    </div>
+
+    @helper.form(action = routes.PageController.delete(page.slug), Symbol("class") -> "page-form") {
+      <div class="form-actions">
+        <a href="@routes.PageController.show(page.slug)" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-danger">Delete permanently</button>
+      </div>
+    }
+  </div>
+}

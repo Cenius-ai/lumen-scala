@@ -1,0 +1,65 @@
+@(title: String)(content: Html)(implicit request: RequestHeader)
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@title — Lumen</title>
+
+  <!-- Theme flash prevention: must run before any CSS/body renders -->
+  <script>
+    (function(){
+      var saved = localStorage.getItem('lumen-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="@routes.Assets.at("styles/main.css")">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="@routes.HomeController.index()" class="logo">
+        <span class="logo-mark">💡</span>
+        <span class="logo-text">Lumen</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="@routes.HomeController.index()" class="nav-link">Home</a>
+        <a href="@routes.PageController.newPage()" class="nav-link nav-cta">+ New Page</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    @request.flash.get("success").map { msg =>
+      <div class="flash flash-success" role="status">@msg</div>
+    }
+    @request.flash.get("error").map { msg =>
+      <div class="flash flash-error" role="alert">@msg</div>
+    }
+
+    @content
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Lumen &mdash; an engineering knowledge base. Pages are public. Write thoughtfully.</p>
+      <p class="footer-meta">Built with Play Framework &middot; Markdown rendered server-side &middot; No tracking, no ads.</p>
+    </div>
+  </footer>
+
+  <script src="@routes.Assets.at("scripts/theme.js")"></script>
+</body>
+</html>

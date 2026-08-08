@@ -1,0 +1,39 @@
+@import models.{Page, Backlink}
+@(page: Page, htmlContent: String, backlinks: List[Backlink])(implicit request: RequestHeader)
+
+@main(page.title) {
+  <article class="page-article" aria-labelledby="page-title">
+    <header class="page-header">
+      <h1 id="page-title" class="page-title">@page.title</h1>
+      <div class="page-meta">
+        <span>Created <time datetime="@page.createdAt">@page.createdAt.toString.take(10)</time></span>
+        <span class="meta-sep">&middot;</span>
+        <span>Updated <time datetime="@page.updatedAt">@page.updatedAt.toString.take(10)</time></span>
+        <span class="meta-sep">&middot;</span>
+        <span><a href="@routes.PageController.edit(page.slug)" class="action-link">Edit</a></span>
+        <span class="meta-sep">&middot;</span>
+        <span><a href="@routes.PageController.deleteConfirm(page.slug)" class="action-link action-delete">Delete</a></span>
+      </div>
+    </header>
+
+    <div class="page-body prose">
+      @Html(htmlContent)
+    </div>
+
+    @if(backlinks.nonEmpty) {
+      <aside class="backlinks-section" aria-labelledby="backlinks-heading">
+        <h2 id="backlinks-heading" class="backlinks-heading">Pages linking here</h2>
+        <ul class="backlinks-list">
+          @backlinks.map { bl =>
+            <li class="backlink-item">
+              <a href="@routes.PageController.show(bl.sourceSlug)" class="backlink-link">
+                <span class="backlink-title">@bl.sourceTitle</span>
+                <span class="backlink-arrow">→</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </aside>
+    }
+  </article>
+}
