@@ -1,0 +1,23 @@
+# Lumen — Wiki routes
+GET     /                           controllers.HomeController.index()
+
+# Create page
+GET     /pages/new                  controllers.PageController.newPage()
+POST    /pages                      controllers.PageController.create()
+
+# View page
+GET     /pages/:slug                controllers.PageController.show(slug: String)
+
+# Edit page
+GET     /pages/:slug/edit           controllers.PageController.edit(slug: String)
+POST    /pages/:slug/update         controllers.PageController.update(slug: String)
+
+# Delete page
+GET     /pages/:slug/delete         controllers.PageController.deleteConfirm(slug: String)
+POST    /pages/:slug/delete         controllers.PageController.delete(slug: String)
+
+# API — list all pages (JSON)
+GET     /api/pages                  controllers.PageController.listJson()
+
+# Static assets
+GET     /assets/*file               controllers.Assets.at(path="/public", file)
