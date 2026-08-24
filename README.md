@@ -1,6 +1,7 @@
 # Lumen — production-ready Scala web application starter
 
-**Lumen** is a free, open-source web application built with Scala. A web-based engineering documentation wiki built with Play (Scala). Run it locally, deploy it as a self-hosted web application, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/lumen-2?ref=gh&utm_campaign=lumen-scala) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+If you want a self-hosted web application without the vendor lock-in, **Lumen** is ready to run. Built with Scala and Apache-2.0-licensed, Lumen ships complete — one clone, one install command. A web-based engineering documentation wiki built with Play (Scala). [Open Lumen on cenius.ai](https://cenius.ai/marketplace/p/lumen-2?ref=gh&utm_campaign=lumen-scala) to customise it without touching a line of Lumen code.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Scala-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,30 +17,11 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Lumen demo — web application built with Scala](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/lumen-2?ref=gh&utm_campaign=lumen-scala)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+📽 **[Watch the walkthrough](https://cenius.ai/marketplace/p/lumen-2?ref=gh&utm_campaign=lumen-scala)** — plays on cenius.ai · [MP4 file](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Lumen web application screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Lumen web application screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Lumen web application screenshot 3"/>
-
-## Features
-
-- View page with rendered markdown and backlinks
-- Create new page
-- Edit existing page
-- Delete page
-- Responsive layout
-- Light / dark theme toggle
-- Seeded demo data
-- List all pages
-
-## Quick start
-
-```bash
-./install.sh   # installs dependencies + seeds demo data
-```
-
-See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Usage guide
 
@@ -110,15 +92,38 @@ curl -X POST http://localhost:9000/pages/new-page/delete
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
+## Features
+
+- View page with rendered markdown and backlinks
+- Create new page
+- Edit existing page
+- Delete page
+- Responsive layout
+- Light / dark theme toggle
+- Seeded demo data
+- List all pages
+
+## Quick start
+
+```bash
+./install.sh   # installs dependencies + seeds demo data
+```
+
+See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
+
 ## Architecture
 
-Scala application, delivered as a complete, runnable project (82 files). Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
+Kick off `./install.sh` to pull packages and seed the database, then the app is up. The Scala codebase (82 files) is self-contained — no external services needed to evaluate it. Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
 ### What does it take to self-host Lumen?
 
-Clone this repository and run `./install.sh`, then start the app as described in [`INSTALL.md`](INSTALL.md). Lumen is fully self-hostable — no external services are required to try it.
+Grab the repo and run `./install.sh` — it handles packages and seed data in one go. After that, [`INSTALL.md`](INSTALL.md) walks you through starting the server. No external accounts required.
+
+### Is it OK to ship Lumen as part of a product?
+
+Confirmed free for commercial use — MIT terms let you incorporate, resell, or ship it in any product. [LICENSE](LICENSE).
 
 ### Is white-labeling Lumen allowed?
 
@@ -126,15 +131,11 @@ Absolutely. [Open it on cenius.ai](https://cenius.ai/marketplace/p/lumen-2?ref=g
 
 ### How can I customize Lumen without editing code?
 
-Describe what you want changed on [cenius.ai](https://cenius.ai/marketplace/p/lumen-2?ref=gh&utm_campaign=lumen-scala) — no code editing needed; the platform produces a fresh build you can download and deploy.
+The easiest route: [visit the project on cenius.ai](https://cenius.ai/marketplace/p/lumen-2?ref=gh&utm_campaign=lumen-scala), tell the platform what to change, and collect the updated build. No source-editing needed.
 
 ### What is Lumen built with?
 
-The app is built with Scala. What you see in this repo is the full production source, demo data included. Highlights include light / dark theme toggle.
-
-### Can I use Lumen in a commercial project?
-
-Yes. The code is Apache-2.0-licensed — use it, modify it, and ship it commercially. See [LICENSE](LICENSE).
+Lumen runs on Scala. This repo holds the full production source: you can inspect every part of it before deploying. Highlights include light / dark theme toggle.
 
 ## License & rebranding
 
