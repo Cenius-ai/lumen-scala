@@ -113,7 +113,7 @@ See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Architecture
 
-Kick off `./install.sh` to pull packages and seed the database, then the app is up. The Scala codebase (82 files) is self-contained — no external services needed to evaluate it. Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+Kick off `./install.sh` to pull packages and seed the database, then the app is up. The Scala codebase (30 files) is self-contained — no external services needed to evaluate it. Top-level layout: `app/`, `conf/`, `data/`, `project/`, `public/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
